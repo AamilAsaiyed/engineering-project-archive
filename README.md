@@ -2,6 +2,10 @@
 
 Project notes and engineering tradeoffs from competition, training and prototype work. These entries are write-ups where original source is not available or has not been verified for publication.
 
+## DogBot · Offline Voice-Controlled Quadruped
+
+[Open the full DogBot project](projects/dogbot-esp32-tinyml/README.md) for the ESP32 firmware, model evaluation, calibration instructions and technical report.
+
 ## Self-Balancing Line-Following Robot
 
 Competition build: two-wheel pitch stabilization with a complementary-filtered IMU and a tuned PID loop. IR line sensing supplies steering corrections. The team won first place at LAKSHYA 2.0, LDCE. Tuning depended on battery state, chassis balance and track conditions.
