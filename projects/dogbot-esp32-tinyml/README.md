@@ -1,4 +1,4 @@
-# DogBot · Offline Voice-Controlled Quadruped
+# DogBot: Offline Voice-Controlled Quadruped
 
 An ESP32 prototype that recognizes seven commands plus background noise and actuates a four-servo quadruped without a network connection. The build uses an existing open-source mechanical base; the project contribution is electronics integration, keyword-spotting deployment, firmware and bench validation.
 
@@ -14,6 +14,15 @@ An I²S microphone feeds an acquisition task on ESP32 Core 0. The inference task
 
 Power the servos from a regulated supply sized for the load, tie grounds together, and protect ESP32 inputs from 5 V signals.
 
+## Project files
+
+| Path | Contents |
+| --- | --- |
+| [`firmware/dogbot-final/`](firmware/dogbot-final/) | Integrated microphone, inference, motion and safety firmware |
+| [`firmware/esp-mic-final-test/`](firmware/esp-mic-final-test/) | Offline keyword inference bench sketch; does not drive the robot |
+| [`firmware/dogbot-servo-home-set/`](firmware/dogbot-servo-home-set/) | Servo calibration sketch |
+| [`docs/dogbot-technical-report.pdf`](docs/dogbot-technical-report.pdf) | Full technical report and Edge Impulse evaluation figures |
+
 ## Build and run
 
 - Open an individual sketch from `firmware/` in Arduino IDE and select the matching ESP32 board. Install ESP32Servo for actuation and your Edge Impulse Arduino export providing `dogbot_inferencing.h` for inference. The generated model is not bundled here.
@@ -27,6 +36,6 @@ Power the servos from a regulated supply sized for the load, tie grounds togethe
 | Validation | INT8 | 99.2% | 0.99 |
 | Held-out test | float32 | 97.33% | 0.98 |
 
-Figures are from the project's Edge Impulse evaluation, not live command success rates. Short commands such as “down” sometimes overlapped background noise. The 4-DOF chassis uses scripted poses and motions, not dynamic walking or full inverse kinematics. Long-duration audio drop rates have not been benchmarked.
+Figures are from the project’s Edge Impulse evaluation, not live command success rates. The sets and precisions differ, so the two percentages should not be used as a direct quantization comparison or as ESP32 field accuracy. Short commands such as “down” sometimes overlapped background noise. The 4-DOF chassis uses scripted poses and motions, not dynamic walking or full inverse kinematics. Long-duration audio drop rates have not been benchmarked.
 
 [Download the original technical report](docs/dogbot-technical-report.pdf).
