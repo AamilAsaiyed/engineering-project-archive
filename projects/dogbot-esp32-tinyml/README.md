@@ -1,6 +1,12 @@
 # DogBot: Offline Voice-Controlled Quadruped
 
-An ESP32 prototype that recognizes seven commands plus background noise and actuates a four-servo quadruped without a network connection. The build uses an existing open-source mechanical base; the project contribution is electronics integration, keyword-spotting deployment, firmware and bench validation.
+An ESP32 prototype that recognizes seven commands plus background noise and actuates a four-servo quadruped without a network connection. The build uses the publicly shared [COBOT mechanical base by LucaDilo](https://www.printables.com/model/1012967-cobot-four-servo-legs-and-distance-sensor-robot); the project contribution is electronics integration, keyword-spotting deployment, firmware and bench validation.
+
+The original COBOT model is licensed CC BY-NC-ND 4.0 on its source listing. Mechanical design credit remains with LucaDilo; no CAD files are redistributed here.
+
+## Project video
+
+[Watch the full project video on my portfolio](https://aamilali.framer.website/projects/dogbot#project-video) · [Current DogBot repository](https://github.com/AamilAsaiyed/dogbot-esp32-tinyml)
 
 ## How it works
 
